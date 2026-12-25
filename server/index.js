@@ -139,41 +139,188 @@ app.post("/api/projects/:id/tasks", (req, res) => {
 });
 
 // Delete task
+
+// Delete task and remove its dependencies from other tasks
 app.delete("/api/tasks/:id", (req, res) => {
-  const data = readData();
+  try {
+    const data = readData();
 
-  const task = data.tasks.find(
-    item => item.id === req.params.id
-  );
+    const task = data.tasks.find(
+  item =>
+    item.task_code === req.params.id &&
+    item.project_id === req.body?.project_id
+);
 
-  if (!task) {
-    return res.status(404).json({
-      error: "Task not found."
+    if (!task) {
+      return res.status(404).json({
+        success: false,
+        error: "Task not found."
+      });
+    }
+
+    // Remove the selected task
+    data.tasks = data.tasks.filter(
+      item => item.id !== req.params.id
+    );
+
+    // Remove its task code from dependent tasks
+    data.tasks = data.tasks.map(item => ({
+      ...item,
+      dependencies: (item.dependencies || []).filter(
+        dependency => dependency !== task.task_code
+      )
+    }));
+
+    saveData(data);
+
+    res.json({
+      success: true,
+      message: `${task.task_code} deleted successfully.`,
+      deletedTask: task.task_code
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      error: error.message
     });
   }
-
-  const dependentTasks = data.tasks.filter(
-    item =>
-      item.project_id === task.project_id &&
-      item.dependencies.includes(task.task_code)
-  );
-
-  if (dependentTasks.length > 0) {
-    return res.status(400).json({
-      error: "Cannot delete this task because other tasks depend on it."
-    });
-  }
-
-  data.tasks = data.tasks.filter(
-    item => item.id !== req.params.id
-  );
-
-  saveData(data);
-
-  res.json({
-    message: "Task deleted successfully."
-  });
 });
+
+app.delete(
+  "/api/projects/:projectId/tasks/:taskId",
+  (req, res) => {
+    try {
+      const { projectId, taskId } = req.params;
+
+      const data = JSON.parse(
+        fs.readFileSync(DATA_FILE, "utf8")
+      );
+
+      const taskIndex = data.tasks.findIndex(
+        (task) =>
+          String(task.task_code) === taskId &&
+          String(task.project_id) === projectId
+      );
+
+      if (taskIndex === -1) {
+        return res.status(404).json({
+          error: "Task not found",
+        });
+      }
+
+      data.tasks.splice(taskIndex, 1);
+
+      // Remove deleted task from other dependencies
+      data.tasks.forEach((task) => {
+        task.dependencies = (
+          task.dependencies || []
+        ).filter((dependency) => dependency !== taskId);
+      });
+
+      fs.writeFileSync(
+        DATA_FILE,
+        JSON.stringify(data, null, 2)
+      );
+
+      res.json({
+        success: true,
+        message: "Task deleted successfully",
+      });
+    } catch (error) {
+      res.status(500).json({
+        error: error.message,
+      });
+    }
+  }
+);
+
+
+app.put(
+  "/api/projects/:projectId/tasks/:taskId",
+  (req, res) => {
+    try {
+      const { projectId, taskId } = req.params;
+
+      const { name, duration, dependencies } = req.body;
+
+      const data = JSON.parse(
+        fs.readFileSync(DATA_FILE, "utf8")
+      );
+
+      const task = data.tasks.find(
+        (item) =>
+          String(item.task_code) === taskId &&
+          String(item.project_id) === projectId
+      );
+
+      if (!task) {
+        return res.status(404).json({
+          error: "Task not found",
+        });
+      }
+
+      if (
+        !name ||
+        typeof name !== "string" ||
+        !Number.isFinite(Number(duration)) ||
+        Number(duration) < 0 ||
+        !Array.isArray(dependencies)
+      ) {
+        return res.status(400).json({
+          error: "Invalid task details",
+        });
+      }
+
+      // Validate dependency IDs exist in the same project.
+      const validTaskIds = new Set(
+        data.tasks
+          .filter(
+            (item) =>
+              String(item.project_id) === projectId
+          )
+          .map((item) => String(item.task_code))
+      );
+
+      const invalidDependencies = dependencies.filter(
+        (id) =>
+          !validTaskIds.has(String(id)) ||
+          String(id) === taskId
+      );
+
+      if (invalidDependencies.length > 0) {
+        return res.status(400).json({
+          error:
+            "Dependencies must reference other existing tasks. A task cannot depend on itself.",
+        });
+      }
+
+      // Update task details.
+      task.name = name.trim();
+      task.duration = Number(duration);
+      task.dependencies = dependencies.map(String);
+
+      fs.writeFileSync(
+        DATA_FILE,
+        JSON.stringify(data, null, 2)
+      );
+
+      return res.json({
+        success: true,
+        message: "Task updated successfully",
+        task,
+      });
+
+    } catch (error) {
+      console.error("Update task error:", error);
+
+      return res.status(500).json({
+        error: error.message,
+      });
+    }
+  }
+);
+
 
 // Calculate schedule
 app.post("/api/projects/:id/schedule", (req, res) => {

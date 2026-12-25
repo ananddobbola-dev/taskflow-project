@@ -941,3 +941,163 @@ footer {
     flex-direction: column;
   }
 }
+
+
+
+/* TaskFlow timeline */
+
+.timeline-panel {
+  margin-top: 24px;
+  padding: 24px;
+}
+
+.timeline-summary {
+  display: flex;
+  gap: 50px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.timeline-summary span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.timeline-summary h2 {
+  margin: 8px 0;
+  font-size: 25px;
+  color: #6d4aff;
+}
+
+.gantt-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 25px;
+}
+
+.gantt-chart {
+  width: 100%;
+}
+
+.gantt-header,
+.gantt-row {
+  display: flex;
+  min-height: 54px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.gantt-task-name {
+  width: 250px;
+  min-width: 250px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.gantt-task-name strong {
+  color: #6d4aff;
+  min-width: 35px;
+}
+
+.gantt-task-name span {
+  font-size: 13px;
+  color: #475569;
+}
+
+.gantt-days,
+.gantt-track {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  background-image: linear-gradient(
+    to right,
+    #e9edf5 1px,
+    transparent 1px
+  );
+  background-size: 65px 100%;
+}
+
+.gantt-days {
+  min-height: 45px;
+}
+
+.gantt-day {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.gantt-bar {
+  position: absolute;
+  height: 25px;
+  min-width: 3px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.gantt-critical {
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #a78bfa
+  );
+}
+
+.gantt-normal {
+  background: linear-gradient(
+    90deg,
+    #3b82f6,
+    #60a5fa
+  );
+}
+
+.timeline-legend {
+  display: flex;
+  gap: 25px;
+  margin-top: 22px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.timeline-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-bar {
+  width: 18px;
+  height: 9px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.legend-bar.critical {
+  background: #8b5cf6;
+}
+
+.legend-bar.normal {
+  background: #3b82f6;
+}
+
+.cycle-node {
+  border: 2px solid #dc2626 !important;
+  background: #fee2e2 !important;
+  border-radius: 10px;
+}
+
+.cycle-node .graph-node strong {
+  color: #b91c1c;
+}
+
