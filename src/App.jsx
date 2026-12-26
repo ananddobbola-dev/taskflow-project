@@ -79,9 +79,15 @@ function StatCard({ icon: Icon, label, value, color }) {
 }
 
 function App() {
+  const [projects, setProjects] = useState([]);
   const [project, setProject] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [schedule, setSchedule] = useState(null);
+  const [showProjectModal, setShowProjectModal] = useState(false);
+  const [projectForm, setProjectForm] = useState({
+    name: "",
+    description: "",
+  });
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -146,6 +152,11 @@ function App() {
   }
 
   async function createProject() {
+    if (!projectForm.name.trim()) {
+      setError("Project name is required.");
+      return;
+    }
+
     try {
       setLoading(true);
       setError("");
@@ -154,14 +165,17 @@ function App() {
       const data = await request(`${API}/projects`, {
         method: "POST",
         body: JSON.stringify({
-          name: "My Project",
-          description: "Project created with TaskFlow",
+          name: projectForm.name,
+          description: projectForm.description,
         }),
       });
 
+      setProjects((current) => [...current, data]);
       setProject(data);
       setTasks([]);
       setSchedule(null);
+      setProjectForm({ name: "", description: "" });
+      setShowProjectModal(false);
 
       setSuccess("Project created successfully.");
     } catch (err) {
@@ -169,6 +183,52 @@ function App() {
     } finally {
       setLoading(false);
     }
+  }
+
+  async function deleteProject() {
+    if (!project) return;
+
+    const shouldDelete = window.confirm(
+      `Delete "${project.name}" and all of its tasks?`
+    );
+    if (!shouldDelete) return;
+
+    try {
+      setLoading(true);
+      setError("");
+      setSuccess("");
+
+      await request(`${API}/projects/${project.id}`, {
+        method: "DELETE",
+      });
+
+      const remaining = projects.filter(
+        (item) => item.id !== project.id
+      );
+
+      setProjects(remaining);
+      setProject(remaining[0] || null);
+      setTasks([]);
+      setSchedule(null);
+
+      setSuccess("Project deleted successfully.");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function openProject(projectId) {
+    const selected = projects.find(
+      (item) => item.id === projectId
+    );
+    if (!selected) return;
+
+    setProject(selected);
+    setSchedule(null);
+    setSuccess("");
+    setError("");
   }
 
   async function loadDemo() {
@@ -185,6 +245,7 @@ function App() {
         }),
       });
 
+      setProjects((current) => [...current, data]);
       setProject(data);
 
       for (const task of demoTasks) {
@@ -404,8 +465,13 @@ async function updateTask(event) {
   useEffect(() => {
     request(`${API}/projects`)
       .then((projects) => {
+        setProjects(projects);
         if (projects.length > 0) {
-          setProject(projects[0]);
+          setProject((current) =>
+            current && projects.some((item) => item.id === current.id)
+              ? current
+              : projects[0]
+          );
         }
       })
       .catch(() => {});
@@ -528,6 +594,26 @@ async function updateTask(event) {
 
         <div className="sidebar-label">WORKSPACE</div>
 
+        <div className="project-switcher">
+          <label htmlFor="project-select">CURRENT PROJECT</label>
+          <select
+            id="project-select"
+            value={project?.id || ""}
+            onChange={(event) => openProject(event.target.value)}
+            disabled={projects.length === 0}
+          >
+            {projects.length === 0 ? (
+              <option value="">No projects</option>
+            ) : (
+              projects.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))
+            )}
+          </select>
+        </div>
+
         <button
           className={`nav-item ${
             activeView === "overview" ? "active" : ""
@@ -587,7 +673,7 @@ async function updateTask(event) {
         <header className="topbar">
           <div>
             <span className="breadcrumb">
-              Workspace / Project Planner
+              Workspace / {project?.name || "Project Planner"}
             </span>
 
             <h1>
@@ -611,14 +697,110 @@ async function updateTask(event) {
 
             <button
               className="btn btn-primary"
-              onClick={createProject}
+              onClick={() => setShowProjectModal(true)}
               disabled={loading}
             >
               <Plus size={16} />
               New Project
             </button>
+
+            {project && (
+              <button
+                className="btn btn-secondary delete-project-btn"
+                onClick={deleteProject}
+                disabled={loading}
+                title="Delete current project"
+              >
+                <Trash2 size={16} />
+                Delete
+              </button>
+            )}
           </div>
         </header>
+
+        {showProjectModal && (
+          <div
+            className="modal-backdrop"
+            role="presentation"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) {
+                setShowProjectModal(false);
+              }
+            }}
+          >
+            <form
+              className="project-modal"
+              onSubmit={(event) => {
+                event.preventDefault();
+                createProject();
+              }}
+            >
+              <div className="modal-header">
+                <div>
+                  <span className="modal-eyebrow">NEW PROJECT</span>
+                  <h2>Create a project</h2>
+                </div>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  onClick={() => setShowProjectModal(false)}
+                  aria-label="Close project dialog"
+                >
+                  <XCircle size={19} />
+                </button>
+              </div>
+
+              <label>
+                Project name
+                <input
+                  value={projectForm.name}
+                  onChange={(event) =>
+                    setProjectForm({
+                      ...projectForm,
+                      name: event.target.value,
+                    })
+                  }
+                  placeholder="Website Redesign"
+                  autoFocus
+                  required
+                />
+              </label>
+
+              <label>
+                Description
+                <textarea
+                  value={projectForm.description}
+                  onChange={(event) =>
+                    setProjectForm({
+                      ...projectForm,
+                      description: event.target.value,
+                    })
+                  }
+                  placeholder="What is this project about?"
+                  rows="3"
+                />
+              </label>
+
+              <div className="modal-actions">
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setShowProjectModal(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={loading}
+                >
+                  <Plus size={16} />
+                  Create Project
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
 
         {activeView === "overview" && (
           <section className="welcome">

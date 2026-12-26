@@ -96,6 +96,34 @@ button:disabled {
   margin: 0 10px 14px;
 }
 
+.project-switcher {
+  margin: 0 10px 18px;
+}
+
+.project-switcher label {
+  display: block;
+  color: #777b9b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+}
+
+.project-switcher select {
+  width: 100%;
+  border: 1px solid #35344f;
+  border-radius: 9px;
+  background: #25253a;
+  color: #f4f3ff;
+  padding: 10px;
+  font-size: 12px;
+  outline: none;
+}
+
+.project-switcher select:focus {
+  border-color: #9477ff;
+}
+
 .nav-item {
   border: 0;
   width: 100%;
@@ -245,6 +273,88 @@ button:disabled {
 .btn-secondary:hover {
   background: #f0efff;
   color: var(--primary);
+}
+
+.delete-project-btn {
+  color: #b44d5c;
+}
+
+.delete-project-btn:hover {
+  background: #fff0f2;
+  color: #a33c4b;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(22, 23, 39, 0.48);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.project-modal {
+  width: min(460px, 100%);
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 24px 70px rgba(27, 28, 48, 0.24);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.modal-header h2 {
+  margin: 5px 0 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+}
+
+.modal-eyebrow {
+  color: #7955e9;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.project-modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #555b73;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.project-modal input,
+.project-modal textarea {
+  width: 100%;
+  border: 1px solid #e2e5ef;
+  border-radius: 8px;
+  padding: 11px;
+  outline: none;
+  font-size: 12px;
+  color: #20243a;
+  resize: vertical;
+}
+
+.project-modal input:focus,
+.project-modal textarea:focus {
+  border-color: #8a70ee;
+  box-shadow: 0 0 0 3px #eee9ff;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
 }
 
 /* Welcome banner */
