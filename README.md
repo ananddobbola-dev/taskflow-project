@@ -5,7 +5,9 @@ TaskFlow is a full-stack project scheduling application that uses graph algorith
 
 ## Features
 
-- Create and manage projects
+- Create, switch between, and delete projects
+- Use a project selector to isolate tasks and schedules by project
+- Create projects with a custom name and description
 - Add tasks with unique IDs and estimated durations
 - Define task prerequisites and dependencies
 - Calculate a valid execution order using Kahn's Topological Sort
@@ -146,6 +148,16 @@ This storage approach is suitable for local development and small projects. Conc
 
 Click the Load Demo button to create a sample project and populate it with tasks.
 
+## Creating and Managing Projects
+
+1. Click **New Project**.
+2. Enter a project name and optional description.
+3. Click **Create Project**.
+4. Use the project selector in the sidebar to switch between projects.
+5. Use the **Delete** button to remove the selected project and all of its tasks.
+
+Each project maintains its own tasks, dependencies, schedule, and critical path.
+
 ## Sample Tasks
 
 | Task | Name | Duration | Dependencies |
@@ -198,6 +210,7 @@ The critical path is reconstructed using predecessor tracking.
 |---|---|---|
 | POST | /api/projects | Create a project |
 | GET | /api/projects | Retrieve projects |
+| DELETE | /api/projects/:id | Delete a project and its tasks |
 | GET | /api/projects/:id/tasks | Retrieve project tasks |
 | POST | /api/projects/:id/tasks | Add a task |
 | DELETE | /api/tasks/:id | Delete a task |
