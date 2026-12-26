@@ -13,40 +13,10 @@
       "created_at": "2026-12-25T05:38:39.647Z"
     },
     {
-      "id": "1798177188600",
-      "name": "My Project",
-      "description": "Project created with TaskFlow",
-      "created_at": "2026-12-25T05:39:48.600Z"
-    },
-    {
-      "id": "1798179386360",
-      "name": "TaskFlow Demo Project",
-      "description": "Critical path scheduling demonstration",
-      "created_at": "2026-12-25T06:16:26.360Z"
-    },
-    {
-      "id": "1798179392986",
-      "name": "My Project",
-      "description": "Project created with TaskFlow",
-      "created_at": "2026-12-25T06:16:32.986Z"
-    },
-    {
-      "id": "1798185401088",
-      "name": "TaskFlow Demo Project",
-      "description": "Critical path scheduling demonstration",
-      "created_at": "2026-12-25T07:56:41.088Z"
-    },
-    {
-      "id": "1798185452853",
-      "name": "My Project",
-      "description": "Project created with TaskFlow",
-      "created_at": "2026-12-25T07:57:32.853Z"
-    },
-    {
-      "id": "1798187794725",
-      "name": "TaskFlow Demo Project",
-      "description": "Critical path scheduling demonstration",
-      "created_at": "2026-12-25T08:36:34.725Z"
+      "id": "1798285052842",
+      "name": "taskflow-project design",
+      "description": "",
+      "created_at": "2026-12-26T11:37:32.842Z"
     }
   ],
   "tasks": [
@@ -100,255 +70,43 @@
       ]
     },
     {
-      "id": "1798177410677",
-      "project_id": "1798177188600",
-      "task_code": "A",
-      "name": "taskA",
-      "duration": 3,
-      "dependencies": []
-    },
-    {
-      "id": "1798177441231",
-      "project_id": "1798177188600",
-      "task_code": "b",
-      "name": "taskB",
-      "duration": 2,
-      "dependencies": [
-        "A"
-      ]
-    },
-    {
-      "id": "1798177467423",
-      "project_id": "1798177188600",
-      "task_code": "c",
-      "name": "taskC",
-      "duration": 4,
-      "dependencies": [
-        "A"
-      ]
-    },
-    {
-      "id": "1798177491898",
-      "project_id": "1798177188600",
-      "task_code": "d",
-      "name": "taskD",
-      "duration": 2,
-      "dependencies": [
-        "b",
-        "c"
-      ]
-    },
-    {
-      "id": "1798177513785",
-      "project_id": "1798177188600",
-      "task_code": "e",
-      "name": "taskE",
-      "duration": 3,
-      "dependencies": [
-        "c"
-      ]
-    },
-    {
-      "id": "1798179386421",
-      "project_id": "1798179386360",
-      "task_code": "T1",
-      "name": "Project Planning",
-      "duration": 2,
-      "dependencies": []
-    },
-    {
-      "id": "1798179386459",
-      "project_id": "1798179386360",
-      "task_code": "T2",
-      "name": "System Design",
-      "duration": 3,
-      "dependencies": [
-        "T1"
-      ]
-    },
-    {
-      "id": "1798179386615",
-      "project_id": "1798179386360",
-      "task_code": "T3",
-      "name": "Research",
-      "duration": 4,
-      "dependencies": [
-        "T1"
-      ]
-    },
-    {
-      "id": "1798179386663",
-      "project_id": "1798179386360",
-      "task_code": "T4",
-      "name": "Development",
-      "duration": 5,
-      "dependencies": [
-        "T2"
-      ]
-    },
-    {
-      "id": "1798179386707",
-      "project_id": "1798179386360",
-      "task_code": "T5",
-      "name": "Testing & Launch",
-      "duration": 2,
-      "dependencies": [
-        "T3",
-        "T4"
-      ]
-    },
-    {
-      "id": "1798179427631",
-      "project_id": "1798179392986",
+      "id": "1798285073413",
+      "project_id": "1798285052842",
       "task_code": "t1",
-      "name": "task1",
-      "duration": 2,
-      "dependencies": []
-    },
-    {
-      "id": "1798179469800",
-      "project_id": "1798179392986",
-      "task_code": "t2",
-      "name": "task2",
-      "duration": 4,
-      "dependencies": []
-    },
-    {
-      "id": "1798185401140",
-      "project_id": "1798185401088",
-      "task_code": "T1",
-      "name": "Project Planning",
-      "duration": 2,
-      "dependencies": []
-    },
-    {
-      "id": "1798185401178",
-      "project_id": "1798185401088",
-      "task_code": "T2",
-      "name": "System Design",
-      "duration": 3,
-      "dependencies": [
-        "T1"
-      ]
-    },
-    {
-      "id": "1798185401320",
-      "project_id": "1798185401088",
-      "task_code": "T3",
-      "name": "Research",
-      "duration": 4,
-      "dependencies": [
-        "T1"
-      ]
-    },
-    {
-      "id": "1798185401358",
-      "project_id": "1798185401088",
-      "task_code": "T4",
-      "name": "Development",
-      "duration": 5,
-      "dependencies": [
-        "T2"
-      ]
-    },
-    {
-      "id": "1798185401397",
-      "project_id": "1798185401088",
-      "task_code": "T5",
-      "name": "Testing & Launch",
-      "duration": 2,
-      "dependencies": [
-        "T3",
-        "T4"
-      ]
-    },
-    {
-      "id": "1798185475774",
-      "project_id": "1798185452853",
-      "task_code": "t1",
-      "name": "task1",
-      "duration": 2,
-      "dependencies": []
-    },
-    {
-      "id": "1798185510775",
-      "project_id": "1798185452853",
-      "task_code": "t3",
-      "name": "task3",
-      "duration": 3,
-      "dependencies": []
-    },
-    {
-      "id": "1798185520827",
-      "project_id": "1798185452853",
-      "task_code": "t2",
-      "name": "task2",
-      "duration": 4,
-      "dependencies": []
-    },
-    {
-      "id": "1798185546813",
-      "project_id": "1798185452853",
-      "task_code": "task1",
-      "name": "task1",
+      "name": "planning",
       "duration": 1,
-      "dependencies": []
+      "dependencies": [
+        "t3"
+      ]
     },
     {
-      "id": "1798187426309",
-      "project_id": "1798176925286",
+      "id": "1798285111346",
+      "project_id": "1798285052842",
+      "task_code": "t2",
+      "name": "development",
+      "duration": 2,
+      "dependencies": [
+        "t1"
+      ]
+    },
+    {
+      "id": "1798285133430",
+      "project_id": "1798285052842",
       "task_code": "t3",
-      "name": "task3",
-      "duration": 3,
-      "dependencies": []
-    },
-    {
-      "id": "1798187794752",
-      "project_id": "1798187794725",
-      "task_code": "T1",
-      "name": "Project Planning",
-      "duration": 2,
-      "dependencies": []
-    },
-    {
-      "id": "1798187794792",
-      "project_id": "1798187794725",
-      "task_code": "T2",
-      "name": "System Design",
-      "duration": 3,
-      "dependencies": [
-        "T1"
-      ]
-    },
-    {
-      "id": "1798187794849",
-      "project_id": "1798187794725",
-      "task_code": "T3",
-      "name": "Research",
-      "duration": 4,
-      "dependencies": [
-        "T1"
-      ]
-    },
-    {
-      "id": "1798187794900",
-      "project_id": "1798187794725",
-      "task_code": "T4",
-      "name": "Development",
-      "duration": 5,
-      "dependencies": [
-        "T2"
-      ]
-    },
-    {
-      "id": "1798187794936",
-      "project_id": "1798187794725",
-      "task_code": "T5",
-      "name": "Testing & Launch",
+      "name": "testing",
       "duration": 2,
       "dependencies": [
-        "T3",
-        "T4"
+        "t2"
+      ]
+    },
+    {
+      "id": "1798285163400",
+      "project_id": "1798285052842",
+      "task_code": "t4",
+      "name": "planning for new features",
+      "duration": 2,
+      "dependencies": [
+        "t2"
       ]
     }
   ]

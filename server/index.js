@@ -63,6 +63,36 @@ app.get("/api/projects", (req, res) => {
   res.json(data.projects);
 });
 
+// Delete project and all tasks belonging to it
+app.delete("/api/projects/:id", (req, res) => {
+  try {
+    const data = readData();
+    const projectIndex = data.projects.findIndex(
+      project => project.id === req.params.id
+    );
+
+    if (projectIndex === -1) {
+      return res.status(404).json({
+        error: "Project not found."
+      });
+    }
+
+    const [deletedProject] = data.projects.splice(projectIndex, 1);
+    data.tasks = data.tasks.filter(
+      task => task.project_id !== req.params.id
+    );
+    saveData(data);
+
+    res.json({
+      success: true,
+      message: "Project deleted successfully.",
+      deletedProject
+    });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // Get project tasks
 app.get("/api/projects/:id/tasks", (req, res) => {
   const data = readData();
