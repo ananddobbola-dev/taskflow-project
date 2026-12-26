@@ -88,7 +88,7 @@ http://localhost:3000/api/health
 
 
 ## Project Structure
-
+````text
 taskflow/
 │
 ├── server/
@@ -106,6 +106,7 @@ taskflow/
 ├── vite.config.js
 ├── .gitignore
 └── README.md
+````
 
 ## Data Storage
 
