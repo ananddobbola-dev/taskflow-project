@@ -144,6 +144,30 @@ Users should regularly back up this file to prevent data loss.
 
 This storage approach is suitable for local development and small projects. Concurrent writes and multi-user production deployments require additional safeguards.
 
+## Production Deployment
+
+Build and start the complete application with:
+
+```bash
+npm run build
+npm start
+```
+
+The Express server serves both the API and the built frontend on the configured `PORT`.
+
+For persistent JSON storage, set `TASKFLOW_DATA_FILE` to a writable file path on a persistent volume:
+
+```bash
+TASKFLOW_DATA_FILE=/var/lib/taskflow/data.json npm start
+```
+
+Run the available verification commands before deploying:
+
+```bash
+npm run check
+npm run benchmark
+```
+
 ## Demo
 
 Click the Load Demo button to create a sample project and populate it with tasks.

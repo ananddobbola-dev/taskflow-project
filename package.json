@@ -8,7 +8,10 @@
     "api:dev": "nodemon server/index.js",
     "web:dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "start": "node server/index.js"
+    "start": "node server/index.js",
+    "test": "node --test",
+    "benchmark": "node --expose-gc server/benchmark.js",
+    "check": "npm run test && npm run build"
   },
   "dependencies": {
     "concurrently": "^9.1.2",

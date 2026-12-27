@@ -8,11 +8,14 @@ const { calculateSchedule } = require("./scheduler");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const DIST_DIR = path.join(__dirname, "..", "dist");
 
 app.use(cors());
 app.use(express.json());
 
-const DATA_FILE = path.join(__dirname, "data.json");
+const DATA_FILE = process.env.TASKFLOW_DATA_FILE
+  ? path.resolve(process.env.TASKFLOW_DATA_FILE)
+  : path.join(__dirname, "data.json");
 
 // Initialize JSON database
 function readData() {
@@ -25,7 +28,12 @@ function readData() {
 }
 
 function saveData(data) {
-  fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
+  const directory = path.dirname(DATA_FILE);
+  fs.mkdirSync(directory, { recursive: true });
+
+  const tempFile = `${DATA_FILE}.${process.pid}.tmp`;
+  fs.writeFileSync(tempFile, JSON.stringify(data, null, 2));
+  fs.renameSync(tempFile, DATA_FILE);
 }
 
 // Create project
@@ -390,13 +398,36 @@ app.post("/api/projects/:id/schedule", (req, res) => {
 app.get("/api/health", (req, res) => {
   res.json({
     status: "OK",
-    application: "TaskFlow"
+    application: "TaskFlow",
+    storage: process.env.TASKFLOW_DATA_FILE
+      ? "configured"
+      : "local"
   });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(
-    `TaskFlow API running at http://localhost:${PORT}`
-  );
+// Serve the built frontend and support client-side routes in production.
+app.use(express.static(DIST_DIR));
+app.get("*", (req, res, next) => {
+  if (!req.accepts("html")) {
+    return next();
+  }
+
+  const indexFile = path.join(DIST_DIR, "index.html");
+  if (!fs.existsSync(indexFile)) {
+    return res.status(404).json({
+      error: "Frontend build not found. Run npm run build."
+    });
+  }
+
+  res.sendFile(indexFile);
 });
+
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(
+      `TaskFlow running at http://localhost:${PORT}`
+    );
+  });
+}
+
+module.exports = { app };

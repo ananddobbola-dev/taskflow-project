@@ -9,11 +9,6 @@ dist/
 .env
 .env.local
 
-# SQLite database
-server/pathpilot.db
-server/pathpilot.db-shm
-server/pathpilot.db-wal
-
 # Logs
 logs/
 *.log
@@ -30,3 +25,6 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Test data
+.taskflow-test/
