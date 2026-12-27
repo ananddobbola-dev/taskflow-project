@@ -85,6 +85,17 @@ http://localhost:3000
 Backend health check:
 http://localhost:3000/api/health
 
+## Deploying to Render
+
+This repository includes a Render Blueprint in `render.yaml`. In Render, create a
+new Blueprint Instance and select this repository. Render will build the Vite
+frontend and run the Express API together as the `taskflow` web service. After
+the first deploy, open the service's `onrender.com` URL.
+
+The free service stores data in the local `server/data.json` file, which is not
+persistent across service restarts or redeploys. Use persistent storage and a
+database for data that must be retained.
+
 
 
 ## Project Structure

@@ -394,6 +394,19 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+const DIST_DIR = path.join(__dirname, "../dist");
+
+app.use(express.static(DIST_DIR));
+app.get("*", (req, res, next) => {
+  if (req.path.startsWith("/api/")) {
+    return next();
+  }
+
+  res.sendFile(path.join(DIST_DIR, "index.html"), error => {
+    if (error) next(error);
+  });
+});
+
 // Start server
 app.listen(PORT, () => {
   console.log(
